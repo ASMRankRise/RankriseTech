@@ -13,12 +13,104 @@ import { ScrollReveal } from "@/components/motion/scroll-reveal";
 import { IndustriesExplorer } from "./industries-explorer";
 import { InsightsGrid } from "./insights-section";
 import { ProductCard } from "./products-section";
+import { AboutTeamFolders } from "./about-team-folders";
+import BlurCarousel from "@/components/originkit/ui/blurcarousel";
 
 function serviceGroup(index: number): string {
   return index < 5 ? "Build" : index < 10 ? "Automate" : "Connect";
 }
 
 export function InnerShowcases({ page }: { page: SitePage }) {
+  if (page.slug === "about") {
+    const aboutSlides = [
+      {
+        image: {
+          src: "/images/showcases/hero-command-dashboard.jpg",
+          alt: "RankRise command dashboard interface",
+        },
+        title: "Custom Software\nSystems",
+      },
+      {
+        image: {
+          src: "/images/showcases/ai-orchestration-ui.jpg",
+          alt: "AI orchestration and workflow automation interface",
+        },
+        title: "AI & Workflow\nAutomation",
+      },
+      {
+        image: {
+          src: "/images/showcases/product-trimarkity.jpg",
+          alt: "TriMarkity product showcase",
+        },
+        title: "TriMarkity\nGrowth Platform",
+      },
+      {
+        image: {
+          src: "/images/showcases/product-1socialsnap.jpg",
+          alt: "1SocialSnap product showcase",
+        },
+        title: "1SocialSnap\nSocial Suite",
+      },
+      {
+        image: {
+          src: "/images/showcases/product-salesapp.jpg",
+          alt: "SalesApp product showcase",
+        },
+        title: "SalesApp\nField Operations",
+      },
+      {
+        image: {
+          src: "/images/showcases/product-hrms.jpg",
+          alt: "HRMS product showcase",
+        },
+        title: "HRMS\nPeople & Payroll",
+      },
+      {
+        image: {
+          src: "/images/showcases/stack-cloud-topology.jpg",
+          alt: "Cloud and API integration topology",
+        },
+        title: "Cloud & API\nIntegration",
+      },
+    ];
+
+    return (
+      <>
+        <section className="section inner-showcase-band">
+          <div className="container">
+            <ScrollReveal variant="fade-up" className="section-heading heading-split">
+              <div>
+                <p className="eyebrow">Ecosystem &amp; Craft</p>
+                <h2>
+                  Systems, Products
+                  <br />
+                  &amp; Engineering
+                </h2>
+              </div>
+              <p>
+                A visual look at the products, AI workflows, cloud architecture, and digital
+                platforms we build.
+              </p>
+            </ScrollReveal>
+            <div style={{ display: "flex", justifyContent: "center", overflow: "hidden" }}>
+              <BlurCarousel
+                slides={aboutSlides}
+                movement="horizontal"
+                cardWidth={720}
+                cardHeight={460}
+                radius={2.2}
+                showTitle={true}
+                autoplay={true}
+                style={{ maxWidth: "100%" }}
+              />
+            </div>
+          </div>
+        </section>
+        <AboutTeamFolders />
+      </>
+    );
+  }
+
   if (page.slug === "services") {
     const copy = INNER_SHOWCASE_COPY.services;
     return (
