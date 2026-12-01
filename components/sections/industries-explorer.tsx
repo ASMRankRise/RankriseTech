@@ -47,8 +47,25 @@ export function IndustriesExplorer({
             {String(activeIndustryIndex + 1).padStart(2, "0")} / Sector Brief
           </span>
           <span className="industry-context-tag" aria-hidden="true">
-            Hover any sector
+            Explore any sector
           </span>
+        </div>
+        <div className="industry-mobile-tabs" role="tablist" aria-label="Preview industry sector">
+          {INDUSTRIES.map((industry, index) => {
+            const isActive = index === activeIndustryIndex;
+            return (
+              <button
+                key={industry.slug}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                className={`industry-mobile-tab${isActive ? " is-active" : ""}`}
+                onClick={() => setActiveIndustryIndex(index)}
+              >
+                {industry.name}
+              </button>
+            );
+          })}
         </div>
         <p className="industry-context-title">{activeIndustry.name}</p>
         <p className="industry-context-pain">{activeIndustry.pain}</p>

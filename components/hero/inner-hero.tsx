@@ -251,9 +251,14 @@ export function InnerHero({ page }: { page: SitePage }) {
 
 	const segments = page.slug ? page.slug.split("/").filter(Boolean) : [];
 	const words = page.h1.trim().split(/\s+/);
-	const hasSplitH1 = words.length >= 3;
-	const leadWords = hasSplitH1 ? words.slice(0, -2).join(" ") : "";
-	const highlightWords = hasSplitH1 ? words.slice(-2).join(" ") : page.h1;
+	const DANGLING = new Set(["&", "vs", "vs."]);
+	let splitAt = words.length - 2;
+	if (splitAt > 1 && DANGLING.has(words[splitAt - 1].toLowerCase())) {
+		splitAt -= 1;
+	}
+	const hasSplitH1 = words.length >= 3 && splitAt > 0;
+	const leadWords = hasSplitH1 ? words.slice(0, splitAt).join(" ") : "";
+	const highlightWords = hasSplitH1 ? words.slice(splitAt).join(" ") : page.h1;
 
 	const cards =
 		page.slug === "about"

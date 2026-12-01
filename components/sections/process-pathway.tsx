@@ -222,7 +222,7 @@ export function ProcessPathway() {
     const mediaShown = new Array<boolean | null>(PROCESS_STAGES.length).fill(null);
     const numRolled = new Array<boolean | null>(PROCESS_STAGES.length).fill(null);
 
-    const applyStepStates = (nextActiveIdx: number, instant = false) => {
+    const applyStepStates = (nextActiveIdx: number, instant = false, isMobileMode = false) => {
       if (nextActiveIdx === activeIdxRef.current && !instant) return;
       activeIdxRef.current = nextActiveIdx;
       setActiveIndex(Math.max(0, nextActiveIdx));
@@ -235,7 +235,17 @@ export function ProcessPathway() {
 
         const isReached = idx <= nextActiveIdx;
         const isCurrent = idx === nextActiveIdx;
-        const targetOpacity = isCurrent ? 1 : isReached ? 0.78 : 0.42;
+        const targetOpacity = isMobileMode
+          ? isCurrent
+            ? 1
+            : isReached
+              ? 0.92
+              : 0.78
+          : isCurrent
+            ? 1
+            : isReached
+              ? 0.78
+              : 0.42;
 
         if (stepOpacities[idx] !== targetOpacity || instant) {
           stepOpacities[idx] = targetOpacity;
@@ -253,7 +263,13 @@ export function ProcessPathway() {
 
         if (mediaEl && (mediaShown[idx] !== isReached || instant)) {
           mediaShown[idx] = isReached;
-          const mediaVars = isReached ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 };
+          const mediaVars = isMobileMode
+            ? isReached
+              ? { opacity: 1, scale: 1 }
+              : { opacity: 0.88, scale: 0.97 }
+            : isReached
+              ? { opacity: 1, scale: 1 }
+              : { opacity: 0, scale: 0.9 };
           if (instant) {
             gsap.set(mediaEl, mediaVars);
           } else {
@@ -270,7 +286,8 @@ export function ProcessPathway() {
 
         if (strips.length && (numRolled[idx] !== isReached || instant)) {
           numRolled[idx] = isReached;
-          const yForStrip = (stripIdx: number) => (isReached ? targets[stripIdx] : hidden[stripIdx]);
+          const yForStrip = (stripIdx: number) =>
+            isReached || isMobileMode ? targets[stripIdx] : hidden[stripIdx];
           if (instant) {
             strips.forEach((strip, stripIdx) => {
               gsap.set(strip, { yPercent: yForStrip(stripIdx) });
@@ -357,7 +374,7 @@ export function ProcessPathway() {
           gsap.set(beadEl, { clearProps: "x,y,xPercent,yPercent,transform" });
           const isNarrow = window.matchMedia("(max-width: 767px)").matches;
           const { activePath } = measurePaths(isNarrow);
-          applyStepStates(PROCESS_STAGES.length - 1, true);
+          applyStepStates(PROCESS_STAGES.length - 1, true, isNarrow);
           gsap.set(activePath, { drawSVG: "0% 100%" });
           const rawPath = MotionPathPlugin.getRawPath(activePath);
           MotionPathPlugin.cacheRawPathMeasurements(rawPath);
@@ -376,7 +393,7 @@ export function ProcessPathway() {
         }
 
         // Start with Step 01 illuminated cleanly so the rail reads immediately on entry
-        applyStepStates(0, true);
+        applyStepStates(0, true, isMobile);
         gsap.set(beadEl, { clearProps: "x,y,xPercent,yPercent,transform" });
         const { activePath } = measurePaths(isMobile);
 
@@ -400,7 +417,7 @@ export function ProcessPathway() {
                   for (let i = 0; i < pts.length; i++) {
                     if (self.progress >= pts[i] - 0.001) idx = i;
                   }
-                  applyStepStates(idx, false);
+                  applyStepStates(idx, false, true);
                 },
               }
             : {
@@ -420,7 +437,7 @@ export function ProcessPathway() {
                   for (let i = 0; i < pts.length; i++) {
                     if (self.progress >= pts[i] - 0.001) idx = i;
                   }
-                  applyStepStates(idx, false);
+                  applyStepStates(idx, false, false);
                 },
               },
         });

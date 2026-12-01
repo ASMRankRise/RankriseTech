@@ -135,6 +135,8 @@ export function ProductsSection() {
       const targetProgress = (index + 0.15) / PRODUCTS.length;
       const targetY = st.start + (st.end - st.start) * targetProgress;
       window.scrollTo({ top: targetY, behavior: "smooth" });
+    } else if (productScrollFillRef.current) {
+      productScrollFillRef.current.style.width = `${Math.round(((index + 1) / PRODUCTS.length) * 100)}%`;
     }
   };
 

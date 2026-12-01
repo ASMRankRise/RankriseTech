@@ -67,10 +67,16 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 8px 14px;
   margin-top: auto;
   padding-top: 18px;
   border-top: 1px solid var(--soft-blue-grey);
+}
+
+.portfolio-preview-footer .text-link {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .portfolio-preview-status {
@@ -368,7 +374,12 @@ html[data-theme="dark"] .portfolio-preview-footer {
 
 @media (max-width: 639px) {
   .rr-footer-4col {
-    padding: 52px 0 80px;
+    padding: 52px 0 92px;
+  }
+  .rr-footer-icon-btn {
+    min-width: 36px;
+    min-height: 36px;
+    border-radius: 8px;
   }
   .rr-footer-columns {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -427,13 +438,13 @@ html[data-theme="dark"] .portfolio-preview-footer {
   .inner-story-list[data-layout="grid"] {
     grid-template-columns: 1fr;
   }
-  .inner-bento-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .inner-story-item {
     grid-template-columns: 1fr;
     gap: 8px;
-    padding: 22px 0;
+    padding: 22px 20px;
+  }
+  .inner-story-item[id] {
+    scroll-margin-top: 96px;
   }
   .inner-bento-grid {
     grid-template-columns: 1fr;
@@ -455,8 +466,18 @@ html[data-theme="dark"] .portfolio-preview-footer {
   .lead-form-grid {
     grid-template-columns: 1fr;
   }
+  .faq-item {
+    padding: 18px 16px;
+  }
+  .faq-item summary {
+    grid-template-columns: 28px minmax(0, 1fr) 20px;
+    gap: 10px;
+    font-size: 15px;
+    line-height: 1.4;
+  }
   .faq-item p {
     padding-left: 0;
+    font-size: 13.5px;
   }
   .insights-cards-grid {
     grid-template-columns: 1fr;
@@ -476,10 +497,27 @@ html[data-theme="dark"] .portfolio-preview-footer {
   .chat-panel,
   .chatPanel {
     left: 12px;
-    bottom: 70px;
-    width: calc(100vw - 24px);
-    max-width: calc(100vw - 24px);
-    height: calc(100dvh - 120px);
+    right: 12px;
+    bottom: 64px;
+    width: auto;
+    max-width: none;
+    height: min(520px, calc(100dvh - 156px));
+    max-height: calc(100dvh - 156px);
+    z-index: 88;
+  }
+  .chat-panel-input {
+    font-size: 16px;
+  }
+  .lead-form-field input,
+  .lead-form-field textarea,
+  .lead-form-field select,
+  .preview-dialog textarea {
+    font-size: 16px;
+  }
+  .lead-form-field input[type="file"] {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 13px;
   }
 }
 

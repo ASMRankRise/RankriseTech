@@ -182,23 +182,23 @@ function __OriginkitBase_BlurCarousel(props: BlurCarouselProps) {
 
     // Capture the pointer so press/release stay bound to the arrow even as the
     // whole frame tilts out from under the cursor — otherwise at high tilt the
-    // release misses and the slide never advances. Clicks are off in autoplay.
+    // release misses and the slide never advances.
     const onArrowDown = (dir: number) => (e: ReactPointerEvent) => {
-        if (isStatic || autoplay) return
+        if (isStatic) return
         e.preventDefault()
         e.currentTarget.setPointerCapture?.(e.pointerId)
         setHoverSide(dir)
         setPressDir(dir)
     }
     const onArrowUp = (dir: number) => (e: ReactPointerEvent) => {
-        if (isStatic || autoplay) return
+        if (isStatic) return
         e.currentTarget.releasePointerCapture?.(e.pointerId)
         go(dir)
         setPressDir(0)
     }
     const onArrowCancel = () => setPressDir(0)
     const onArrowEnter = (dir: number) => () => {
-        if (!isStatic && !autoplay) setHoverSide(dir)
+        if (!isStatic) setHoverSide(dir)
     }
     const onArrowLeave = () => {
         // Don't reset pressDir here — the tilt moves the arrow off the cursor,
@@ -234,9 +234,9 @@ function __OriginkitBase_BlurCarousel(props: BlurCarouselProps) {
         ...(style || {}),
         position: "relative",
         width: "100%",
-        height: "100%",
-        minWidth: 200,
-        minHeight: 220,
+        height: "auto",
+        minWidth: 0,
+        minHeight: 0,
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -250,8 +250,10 @@ function __OriginkitBase_BlurCarousel(props: BlurCarouselProps) {
     // The whole container tilts/presses toward the arrow, not just the image.
     const frameStyle: CSSProperties = {
         position: "relative",
-        width: cardWidth,
-        height: cardHeight,
+        width: "100%",
+        maxWidth: cardWidth,
+        aspectRatio: `${cardWidth} / ${cardHeight}`,
+        height: "auto",
         borderRadius: radiusPx,
         // clip-path keeps the rounded clip during the 3D tilt; plain
         // overflow:hidden + border-radius drops it mid-transform (corners flash
@@ -267,14 +269,15 @@ function __OriginkitBase_BlurCarousel(props: BlurCarouselProps) {
         transition: tiltTransition,
     }
 
+    const responsivePad = "clamp(14px, 3.5vw, 26px)"
+
     const titleStyle = (i: number): CSSProperties => ({
         position: "absolute",
-        left: padLeft,
-        right: padRight,
-        [isTop ? "top" : "bottom"]: isTop ? padTop : padBottom,
+        left: responsivePad,
+        right: responsivePad,
+        [isTop ? "top" : "bottom"]: responsivePad,
         textAlign: isRight ? "right" : "left",
         color: titleColor,
-        fontSize: 30,
         fontWeight: 700,
         lineHeight: "1.12em",
         letterSpacing: "-0.01em",
@@ -285,6 +288,7 @@ function __OriginkitBase_BlurCarousel(props: BlurCarouselProps) {
         pointerEvents: "none",
         zIndex: 4,
         ...(titleFont || {}),
+        fontSize: "clamp(18px, 4.5vw, 30px)",
     })
 
     const arrowWrap = (dir: number): CSSProperties => {
@@ -294,8 +298,12 @@ function __OriginkitBase_BlurCarousel(props: BlurCarouselProps) {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            width: arrowSize + 18,
-            height: arrowSize + 18,
+            width: 40,
+            height: 40,
+            borderRadius: "999px",
+            background: "rgba(8, 21, 41, 0.48)",
+            backdropFilter: "blur(6px)",
+            WebkitBackdropFilter: "blur(6px)",
             zIndex: 5,
             cursor: "pointer",
             color: hoverSide === dir ? arrowColor : arrowInactiveColor,
@@ -392,7 +400,8 @@ function __OriginkitBase_BlurCarousel(props: BlurCarouselProps) {
                     style={{
                         position: "absolute",
                         inset: 0,
-                        background: `linear-gradient(180deg, rgba(0,0,0,${OVERLAY_DARKEN}) 0%, rgba(0,0,0,0) 42%)`,
+                        background:
+                            "linear-gradient(180deg, rgba(4, 16, 35, 0.76) 0%, rgba(4, 16, 35, 0.3) 38%, rgba(4, 16, 35, 0) 64%)",
                         pointerEvents: "none",
                     }}
                 />

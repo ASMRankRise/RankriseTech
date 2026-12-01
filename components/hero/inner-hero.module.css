@@ -248,6 +248,10 @@
 	color: var(--accent-highlight, #ff7043);
 }
 
+:global(html[data-theme="dark"]) .eyebrow {
+	color: var(--accent-highlight, #ff7043);
+}
+
 .heroCopyWrapper {
 	transition:
 		transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s,
@@ -327,6 +331,10 @@
 	line-height: 1.6;
 	color: rgba(219, 238, 255, 0.9);
 	text-shadow: 0 1px 12px rgba(2, 10, 25, 0.4);
+}
+
+:global(html[data-theme="dark"]) .description {
+	color: rgba(219, 238, 255, 0.9);
 }
 
 .ctaWrapper {
@@ -504,6 +512,10 @@
 	text-shadow: 0 1px 10px rgba(2, 10, 24, 0.45);
 }
 
+:global(html[data-theme="dark"]) .glassCardTitle {
+	color: #ffffff;
+}
+
 .glassCardDesc {
 	font-size: 0.85rem;
 	line-height: 1.45;
@@ -514,6 +526,10 @@
 	-webkit-line-clamp: 2;
 	-webkit-box-orient: vertical;
 	overflow: hidden;
+}
+
+:global(html[data-theme="dark"]) .glassCardDesc {
+	color: rgba(235, 244, 255, 0.88);
 }
 
 /* Light mode — ice-blue daylight stage */
@@ -712,23 +728,30 @@
 /* Phone */
 @media (max-width: 768px) {
 	.heroFrame {
-		padding: 96px 18px 40px;
+		padding: 92px 18px 56px;
 	}
 
 	.headline {
-		font-size: clamp(1.95rem, 8.2vw, 2.7rem);
-		line-height: 1.12;
+		font-size: clamp(1.65rem, 7.2vw, 2.4rem);
+		line-height: 1.14;
+		overflow-wrap: break-word;
+	}
+
+	.ctaWrapper {
+		margin-top: 22px;
+		gap: 10px;
 	}
 
 	.cardsContainer {
 		flex-direction: column;
 		align-items: stretch;
-		padding-top: 160px;
+		gap: 10px;
+		padding-top: 92px;
 	}
 
 	.glassCard {
 		width: 100%;
-		padding: 16px 18px;
+		padding: 14px 16px;
 	}
 
 	.countryGlassPill {

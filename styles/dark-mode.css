@@ -452,6 +452,25 @@ html[data-theme="light"] .site-header.is-over-hero.is-scrolled {
   box-shadow: none;
 }
 
+@media (max-width: 1160px) {
+  html[data-theme="light"] .site-header.is-over-hero.is-scrolled {
+    padding-top: 0;
+    background: rgba(250, 253, 255, 0.95);
+    border-bottom: 1px solid rgba(16, 43, 80, 0.08);
+    box-shadow: 0 6px 24px rgba(16, 43, 80, 0.07);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+  }
+  html[data-theme="dark"] .site-header.is-over-hero.is-scrolled {
+    padding-top: 0;
+    background: rgba(5, 13, 26, 0.94);
+    border-bottom: 1px solid rgba(148, 184, 235, 0.14);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+  }
+}
+
 html[data-theme="dark"] .site-header .wordmark {
   color: #F4F8FE;
 }
@@ -709,6 +728,15 @@ html[data-theme="dark"] .accent-dock-collapse:hover {
   }
 }
 
+@media (max-width: 420px) {
+  .accent-theme-dock:not(.is-collapsed) {
+    bottom: 58px;
+    right: 12px;
+    max-width: calc(100vw - 24px);
+    z-index: 86;
+  }
+}
+
 /* ----------------------------------------------------
    LEAD GENERATION & CONTACT FORM (.lead-form)
    ---------------------------------------------------- */
@@ -870,5 +898,47 @@ html[data-theme="dark"] .lead-form-status.is-error {
   background: rgba(244, 63, 94, 0.15);
   border-color: rgba(244, 63, 94, 0.35);
   color: #FDA4AF;
+}
+
+/* Mobile industry switcher tabs */
+html[data-theme="dark"] .industry-mobile-tab {
+  background: #0B1C36;
+  border-color: rgba(148, 184, 235, 0.2);
+  color: #D2E1F4;
+}
+
+html[data-theme="dark"] .industry-mobile-tab.is-active {
+  background: #1768D5;
+  border-color: #5A9CF0;
+  color: #FFFFFF;
+}
+
+/* 404 Not Found page dark mode */
+html[data-theme="dark"] .not-found-page {
+  background-color: #050D1A !important;
+  color: #E2EEFD;
+}
+
+html[data-theme="dark"] .not-found-header {
+  border-bottom-color: rgba(148, 184, 235, 0.16) !important;
+}
+
+html[data-theme="dark"] .not-found-footer {
+  border-top-color: rgba(148, 184, 235, 0.16) !important;
+  color: #98B2D1 !important;
+}
+
+html[data-theme="dark"] .not-found-badge {
+  background-color: rgba(23, 104, 213, 0.18) !important;
+  border-color: rgba(148, 184, 235, 0.24) !important;
+  color: #B8D4F8;
+}
+
+html[data-theme="dark"] .not-found-title {
+  color: #F4F8FE !important;
+}
+
+html[data-theme="dark"] .not-found-copy {
+  color: #B8CEE8 !important;
 }
 

@@ -797,6 +797,7 @@
   gap: 44px;
   align-items: start;
 }
+.industries-explorer > * { min-width: 0; max-width: 100%; }
 .industry-list { display: grid; grid-template-columns: 1fr; }
 .industry-list li {
   position: relative;
@@ -871,6 +872,31 @@
   color: var(--steel-grey);
   text-transform: uppercase;
   letter-spacing: 0.7px;
+}
+.industry-mobile-tabs {
+  display: none;
+}
+.industry-mobile-tabs::-webkit-scrollbar {
+  display: none;
+}
+.industry-mobile-tab {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  border: 1px solid var(--soft-blue-grey);
+  background: var(--pure-white);
+  color: var(--slate-ink);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+.industry-mobile-tab.is-active {
+  border-color: var(--rankrise-blue);
+  background: var(--rankrise-blue);
+  color: #ffffff;
 }
 .industry-context-title {
   margin-top: 22px;
@@ -1299,7 +1325,7 @@
     padding-block: 0;
   }
   .prl_rail {
-    padding-left: 56px;
+    padding-left: 36px;
   }
   .prl_svg_desktop {
     display: none;
@@ -1309,17 +1335,21 @@
     position: absolute;
     top: 0;
     left: 0;
-    width: 56px;
+    width: 36px;
     height: 100%;
   }
   .prl_steps {
     grid-template-columns: 1fr;
-    row-gap: 36px;
+    row-gap: 28px;
     column-gap: 0;
     margin-top: 0;
   }
   .prl_step_media {
-    max-width: 340px;
+    max-width: 100%;
+    padding-top: 12px;
+  }
+  .prl_media_card {
+    aspect-ratio: 16 / 9;
   }
 }
 
@@ -1575,6 +1605,14 @@
   .ai-grid h2 { font-size: 36px; }
   .industries-explorer { grid-template-columns: 1fr; gap: 32px; }
   .industry-context-card { position: static; }
+  .industry-mobile-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 14px 0 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
   .industry-list li { gap: 17px; }
   .industry-list h3 { font-size: 16px; }
   .technology-grid { grid-template-columns: 1fr; gap: 45px; }

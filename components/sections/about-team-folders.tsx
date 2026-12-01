@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
 import "./about-team-folders.css";
@@ -126,6 +126,7 @@ const TEAM_FOLDERS: TeamFolder[] = [
 export function AboutTeamFolders() {
   const [openFolderId, setOpenFolderId] = useState<string | null>(null);
   const reducedMotion = useReducedMotion();
+  const panelRef = useRef<HTMLDivElement>(null);
 
   const activeFolder = TEAM_FOLDERS.find((f) => f.id === openFolderId) ?? null;
 
@@ -135,8 +136,22 @@ export function AboutTeamFolders() {
       if (e.key === "Escape") setOpenFolderId(null);
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [openFolderId]);
+
+    let rafId: number | null = null;
+    if (typeof window !== "undefined" && window.innerWidth <= 960) {
+      rafId = window.requestAnimationFrame(() => {
+        panelRef.current?.scrollIntoView({
+          behavior: reducedMotion ? "auto" : "smooth",
+          block: "nearest",
+        });
+      });
+    }
+
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, [openFolderId, reducedMotion]);
 
   const toggleFolder = (id: string) => {
     setOpenFolderId((prev) => (prev === id ? null : id));
@@ -195,6 +210,7 @@ export function AboutTeamFolders() {
         <AnimatePresence mode="wait">
           {activeFolder && (
             <motion.div
+              ref={panelRef}
               key={activeFolder.id}
               id={`team-panel-${activeFolder.id}`}
               className="team-folder-panel"

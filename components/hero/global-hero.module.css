@@ -367,6 +367,10 @@
 	text-shadow: 0 1px 12px rgba(2, 10, 25, 0.4);
 }
 
+:global(html[data-theme="dark"]) .description {
+	color: rgba(219, 238, 255, 0.9);
+}
+
 .ctaWrapper {
 	margin-top: 30px;
 	pointer-events: auto;
@@ -546,12 +550,20 @@
 	text-shadow: 0 1px 10px rgba(2, 10, 24, 0.55);
 }
 
+:global(html[data-theme="dark"]) .glassCardTitle {
+	color: var(--accent-highlight, #ff7043);
+}
+
 .glassCardDesc {
 	font-size: clamp(10px, 0.72vw, 0.85rem);
 	line-height: 1.4;
 	color: rgba(235, 244, 255, 0.88);
 	margin: 0;
 	text-shadow: 0 1px 10px rgba(2, 10, 24, 0.55);
+}
+
+:global(html[data-theme="dark"]) .glassCardDesc {
+	color: rgba(235, 244, 255, 0.88);
 }
 
 /* Stage theme control */
@@ -833,12 +845,16 @@
 /* Phone */
 @media (max-width: 768px) {
 	.heroFrame {
-		padding: 92px 18px 78px;
+		padding: 88px 18px 86px;
 	}
 
 	.headline {
-		font-size: clamp(1.9rem, 8.6vw, 2.6rem);
-		line-height: 1.12;
+		font-size: clamp(1.68rem, 7.2vw, 2.4rem);
+		line-height: 1.14;
+	}
+
+	.handHighlighter {
+		opacity: 0.14;
 	}
 
 	.description {
@@ -861,8 +877,12 @@
 		flex-direction: column;
 		align-items: stretch;
 		gap: 10px;
-		padding-top: 210px;
-		margin-bottom: 30px;
+		padding-top: 145px;
+		margin-bottom: 12px;
+	}
+
+	.glassCard {
+		padding: 12px 14px;
 	}
 
 	.glassCardLeft,
