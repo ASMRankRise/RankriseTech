@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { Icon } from "@/components/icon";
-import { Wordmark } from "@/components/site-navigation";
+import { Icon } from "@/components/ui/icon";
+import { Wordmark } from "@/components/layout/wordmark";
 
 export default function NotFound() {
   return (
     <div
+      className="not-found-page"
       style={{
         minHeight: "100vh",
         display: "flex",
@@ -13,6 +14,7 @@ export default function NotFound() {
       }}
     >
       <header
+        className="not-found-header"
         style={{
           borderBottom: "1px solid var(--soft-blue-grey)",
           paddingBlock: "18px",
@@ -40,7 +42,7 @@ export default function NotFound() {
         }}
       >
         <span
-          className="eyebrow"
+          className="eyebrow not-found-badge"
           style={{
             marginBottom: "16px",
             padding: "6px 14px",
@@ -52,6 +54,7 @@ export default function NotFound() {
           404 · Error
         </span>
         <h1
+          className="not-found-title"
           style={{
             fontSize: "clamp(36px, 5vw, 56px)",
             color: "var(--midnight-navy)",
@@ -64,6 +67,7 @@ export default function NotFound() {
           Page Not Found
         </h1>
         <p
+          className="not-found-copy"
           style={{
             maxWidth: "500px",
             fontSize: "16px",
@@ -87,9 +91,10 @@ export default function NotFound() {
       </main>
 
       <footer
+        className="not-found-footer"
         style={{
           borderTop: "1px solid var(--soft-blue-grey)",
-          paddingBlock: "24px",
+          padding: "24px 16px 84px",
           textAlign: "center",
           color: "var(--steel-grey)",
           fontSize: "12px",
