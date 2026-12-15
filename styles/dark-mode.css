@@ -471,20 +471,30 @@ html[data-theme="light"] .site-header.is-over-hero.is-scrolled {
   }
 }
 
-html[data-theme="dark"] .site-header .wordmark {
-  color: #F4F8FE;
+html[data-theme="dark"] .site-header:not(.is-over-hero) .wordmark-logo--dark {
+  display: none;
 }
 
-html[data-theme="dark"] .site-header .wordmark-descriptor {
-  color: rgba(214, 228, 245, 0.65);
+html[data-theme="dark"] .site-header:not(.is-over-hero) .wordmark-logo--light {
+  display: block;
 }
 
-html[data-hero-theme="light"] .site-header.is-over-hero:not(.is-scrolled) .wordmark {
-  color: #102b50;
-}
+@media (max-width: 1160px) {
+  html[data-theme="light"] .site-header.is-over-hero.is-scrolled .wordmark-logo--dark {
+    display: block;
+  }
 
-html[data-hero-theme="light"] .site-header.is-over-hero:not(.is-scrolled) .wordmark-descriptor {
-  color: rgba(36, 54, 75, 0.68);
+  html[data-theme="light"] .site-header.is-over-hero.is-scrolled .wordmark-logo--light {
+    display: none;
+  }
+
+  html[data-theme="dark"] .site-header.is-over-hero.is-scrolled .wordmark-logo--dark {
+    display: none;
+  }
+
+  html[data-theme="dark"] .site-header.is-over-hero.is-scrolled .wordmark-logo--light {
+    display: block;
+  }
 }
 
 /* Native dialog in dark mode */

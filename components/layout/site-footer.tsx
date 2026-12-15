@@ -40,17 +40,13 @@ export function Footer4Col() {
               className="rr-footer-logo-link"
             >
               <img
-                src="/favicon.svg"
+                src="/rankrise-logo-white.svg"
                 alt=""
                 aria-hidden="true"
-                width={40}
-                height={40}
+                width={161}
+                height={48}
                 className="rr-footer-logo-img"
               />
-              <span className="rr-footer-wordmark">
-                <span className="rr-footer-wordmark-name">RankRise</span>
-                <span className="rr-footer-wordmark-sub">Technologies</span>
-              </span>
             </Link>
 
             <p className="rr-footer-desc">{SITE_IDENTITY.positioning}</p>
